@@ -1,45 +1,27 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from 'react';
-import {
-  applyTheme,
-  getStoredTheme,
-  THEME_STORAGE_KEY,
-  type Theme,
-} from '@lib/theme';
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { applyTheme, getStoredTheme, THEME_STORAGE_KEY, type Theme } from '@lib/theme';
+import { ThemeContext } from './themeContext';
 
-interface ThemeContextValue {
-  theme: Theme;
-  resolvedTheme: 'light' | 'dark';
-  setTheme: (theme: Theme) => void;
+function getSystemColorScheme(): 'light' | 'dark' {
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
-
-const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(() => getStoredTheme());
-  const [resolvedTheme, setResolvedTheme] = useState<'light' | 'dark'>(() =>
-    applyTheme(getStoredTheme()),
-  );
+  const [systemScheme, setSystemScheme] = useState<'light' | 'dark'>(getSystemColorScheme);
+
+  const resolvedTheme = theme === 'system' ? systemScheme : theme;
 
   useEffect(() => {
-    const resolved = applyTheme(theme);
-    setResolvedTheme(resolved);
+    applyTheme(theme);
     localStorage.setItem(THEME_STORAGE_KEY, theme);
+  }, [theme, systemScheme]);
 
+  useEffect(() => {
     if (theme !== 'system') return;
 
     const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange = () => {
-      const next = applyTheme('system');
-      setResolvedTheme(next);
-    };
+    const onChange = () => setSystemScheme(media.matches ? 'dark' : 'light');
 
     media.addEventListener('change', onChange);
     return () => media.removeEventListener('change', onChange);
@@ -55,12 +37,4 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
-}
-
-export function useTheme() {
-  const ctx = useContext(ThemeContext);
-  if (!ctx) {
-    throw new Error('useTheme must be used within ThemeProvider');
-  }
-  return ctx;
 }

@@ -34,8 +34,8 @@ export function Table<TData>({
   const columnCount = columns.length;
 
   return (
-    <div className={`flex-1 overflow-x-auto ${className}`}>
-      <table className="w-full text-sm">
+    <div className={`min-h-0 flex-1 overflow-x-auto ${className}`}>
+      <table className="w-full min-w-[48rem] text-sm">
         <thead>
           {table.getHeaderGroups().map((headerGroup) => (
             <tr

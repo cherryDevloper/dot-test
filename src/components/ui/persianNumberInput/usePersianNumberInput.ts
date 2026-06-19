@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { formatPersianInputLive, formatPersianNumber, parsePersianNumber } from '@lib/persian';
 
 interface UsePersianNumberInputOptions {
@@ -19,19 +19,12 @@ export function usePersianNumberInput({
   allowDecimal = false,
   decimals = 0,
 }: UsePersianNumberInputOptions) {
-  const [display, setDisplay] = useState(() => formatValue(value, allowDecimal, decimals));
-
-  useEffect(() => {
-    setDisplay((current) => {
-      const parsedCurrent = parsePersianNumber(current, allowDecimal);
-      if (parsedCurrent === value) return current;
-      return formatValue(value, allowDecimal, decimals);
-    });
-  }, [value, allowDecimal, decimals]);
+  const [editingRaw, setEditingRaw] = useState<string | null>(null);
+  const display = editingRaw ?? formatValue(value, allowDecimal, decimals);
 
   const handleChange = (raw: string) => {
     if (!raw.trim()) {
-      setDisplay('');
+      setEditingRaw('');
       onChange(0);
       return;
     }
@@ -42,12 +35,12 @@ export function usePersianNumberInput({
       maxDecimals: decimals,
     });
 
-    setDisplay(formatted);
+    setEditingRaw(formatted);
     onChange(parsed);
   };
 
   const handleBlur = (onBlur?: () => void) => {
-    setDisplay(formatValue(value, allowDecimal, decimals));
+    setEditingRaw(null);
     onBlur?.();
   };
 

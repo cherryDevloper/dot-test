@@ -79,29 +79,31 @@ export function ProductsPage() {
         />
       }
     >
-      <ProductStats />
+      <div className="flex min-h-0 flex-1 flex-col">
+        <ProductStats />
 
-      <ProductFilters
-        filters={filters}
-        searchInput={searchInput}
-        onSearchChange={setSearchInput}
-        status={filters.status}
-        onStatusChange={setStatus}
-        categories={filters.categories ?? []}
-        onCategoriesChange={setCategories}
-        onPriceRangeChange={setPriceRange}
-        onWeightRangeChange={setWeightRange}
-        onClearFilters={clearFilters}
-      />
+        <ProductFilters
+          filters={filters}
+          searchInput={searchInput}
+          onSearchChange={setSearchInput}
+          status={filters.status}
+          onStatusChange={setStatus}
+          categories={filters.categories ?? []}
+          onCategoriesChange={setCategories}
+          onPriceRangeChange={setPriceRange}
+          onWeightRangeChange={setWeightRange}
+          onClearFilters={clearFilters}
+        />
 
-      <ProductTable
-        filters={filters}
-        onEdit={openEditForm}
-        onDelete={openDeleteDialog}
-        onClearFilters={clearFilters}
-        onPageChange={setPage}
-        onPageSizeChange={setPageSize}
-      />
+        <ProductTable
+          filters={filters}
+          onEdit={openEditForm}
+          onDelete={openDeleteDialog}
+          onClearFilters={clearFilters}
+          onPageChange={setPage}
+          onPageSizeChange={setPageSize}
+        />
+      </div>
 
       {isFormOpen && (
         <Suspense fallback={null}>

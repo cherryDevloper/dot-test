@@ -5,6 +5,7 @@ import '../types';
 
 const ROW_HEIGHT_PX = 49;
 const DEFAULT_MAX_HEIGHT_PX = 560;
+const TABLE_MIN_WIDTH_PX = 768;
 
 function getColumnFlex(columnId: string, size: number) {
   if (columnId === 'actions') return '0 0 80px';
@@ -51,10 +52,13 @@ export function VirtualizedTable<TData>({
   return (
     <div
       ref={tableContainerRef}
-      className={`flex-1 overflow-auto ${className}`}
+      className={`min-h-[min(50vh,20rem)] overflow-auto ${className}`}
       style={{ maxHeight }}
     >
-      <table className="w-full text-sm" style={{ display: 'grid' }}>
+      <table
+        className="w-full text-sm"
+        style={{ display: 'grid', minWidth: TABLE_MIN_WIDTH_PX }}
+      >
         <thead className="sticky top-0 z-10 bg-[var(--color-background-secondary)]">
           {table.getHeaderGroups().map((headerGroup) => (
             <tr

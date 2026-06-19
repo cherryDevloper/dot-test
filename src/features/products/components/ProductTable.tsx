@@ -2,6 +2,7 @@ import { IconPackage } from '@tabler/icons-react';
 import type { FilterParams, Product } from '@features/products/types/product';
 import { PAGE_SIZE_OPTIONS } from '@features/products/types/product';
 import { useProductTable } from '@features/products/hooks/useProductTable';
+import { useMediaQuery } from '@lib/hooks';
 import { Table, TablePagination, VirtualizedTable } from '@components/table';
 import { EmptyState, ErrorState } from '@components/feedback';
 
@@ -22,6 +23,7 @@ export function ProductTable({
   onPageChange,
   onPageSizeChange,
 }: ProductTableProps) {
+  const isCompactTable = useMediaQuery('(max-width: 1023px)');
   const {
     columns,
     rows,
@@ -37,6 +39,21 @@ export function ProductTable({
     currentPage,
   } = useProductTable({ filters, onEdit, onDelete });
 
+  const pagination = (
+    <TablePagination
+      currentPage={currentPage}
+      totalPages={totalPages}
+      total={total}
+      pageSize={pageSize}
+      pageSizeOptions={PAGE_SIZE_OPTIONS}
+      onPageChange={onPageChange}
+      onPageSizeChange={onPageSizeChange}
+      itemLabel="محصول"
+      pageSizeAriaLabel="تعداد محصول در هر صفحه"
+      showPageInput={!isCompactTable}
+    />
+  );
+
   if (isError && !isTableLoading) {
     return (
       <ErrorState
@@ -49,29 +66,17 @@ export function ProductTable({
 
   if (isTableLoading) {
     return (
-      <div aria-busy="true" aria-live="polite">
+      <section className="flex min-h-0 flex-1 flex-col" aria-busy="true" aria-live="polite">
         <Table
           data={[]}
           columns={columns}
           isLoading
           loadingRowCount={pageSize}
           getRowId={(row) => row.id}
+          className="min-h-[min(50vh,20rem)]"
         />
-        {!isPending && total > 0 && (
-          <TablePagination
-            currentPage={currentPage}
-            totalPages={totalPages}
-            total={total}
-            pageSize={pageSize}
-            pageSizeOptions={PAGE_SIZE_OPTIONS}
-            onPageChange={onPageChange}
-            onPageSizeChange={onPageSizeChange}
-            itemLabel="محصول"
-            pageSizeAriaLabel="تعداد محصول در هر صفحه"
-            showPageInput
-          />
-        )}
-      </div>
+        {!isPending && total > 0 && pagination}
+      </section>
     );
   }
 
@@ -86,20 +91,13 @@ export function ProductTable({
   }
 
   return (
-    <>
-      <VirtualizedTable data={rows} columns={columns} getRowId={(row) => row.id} />
-      <TablePagination
-        currentPage={currentPage}
-        totalPages={totalPages}
-        total={total}
-        pageSize={pageSize}
-        pageSizeOptions={PAGE_SIZE_OPTIONS}
-        onPageChange={onPageChange}
-        onPageSizeChange={onPageSizeChange}
-        itemLabel="محصول"
-        pageSizeAriaLabel="تعداد محصول در هر صفحه"
-        showPageInput
-      />
-    </>
+    <section className="flex min-h-0 flex-1 flex-col">
+      {isCompactTable ? (
+        <Table data={rows} columns={columns} getRowId={(row) => row.id} className="min-h-[min(50vh,20rem)]" />
+      ) : (
+        <VirtualizedTable data={rows} columns={columns} getRowId={(row) => row.id} />
+      )}
+      {pagination}
+    </section>
   );
 }

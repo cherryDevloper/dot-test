@@ -1,5 +1,5 @@
 import { IconMoon, IconSun } from '@tabler/icons-react';
-import { useTheme } from '@context/ThemeProvider';
+import { useTheme } from '@context/useTheme';
 import { usePopoverPanel } from '@components/hooks';
 import { THEME_OPTIONS } from './themeOptions';
 
