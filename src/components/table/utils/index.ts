@@ -1,0 +1,1 @@
+export { getPaginationRange } from './getPaginationRange';
