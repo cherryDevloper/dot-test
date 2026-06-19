@@ -26,7 +26,8 @@
       "@features/*": ["src/features/*"],
       "@components/*": ["src/components/*"],
       "@lib/*": ["src/lib/*"],
-      "@context/*": ["src/context/*"]
+      "@context/*": ["src/context/*"],
+      "@routes/*": ["src/routes/*"]
     }
   },
   "include": ["src"]

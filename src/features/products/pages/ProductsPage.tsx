@@ -1,12 +1,23 @@
+import { lazy, Suspense } from 'react';
 import { IconDownload, IconPlus } from '@tabler/icons-react';
 import { ProductStats } from '@features/products/components/ProductStats';
 import { ProductFilters } from '@features/products/components/ProductFilters';
 import { ProductTable } from '@features/products/components/ProductTable';
-import { ProductFormModal } from '@features/products/components/ProductFormModal';
-import { DeleteConfirmDialog } from '@features/products/components/DeleteConfirmDialog';
 import { useProductsPage } from '@features/products/hooks/useProductsPage';
 import { DashboardLayout, PageHeader, useDashboardLayout } from '@components/layout';
 import { Button } from '@components/ui';
+
+const ProductFormModal = lazy(() =>
+  import('@features/products/components/ProductFormModal').then((module) => ({
+    default: module.ProductFormModal,
+  })),
+);
+
+const DeleteConfirmDialog = lazy(() =>
+  import('@features/products/components/DeleteConfirmDialog').then((module) => ({
+    default: module.DeleteConfirmDialog,
+  })),
+);
 
 export function ProductsPage() {
   const page = useProductsPage();
@@ -88,19 +99,27 @@ export function ProductsPage() {
         onPageSizeChange={setPageSize}
       />
 
-      <ProductFormModal
-        isOpen={isFormOpen}
-        product={editingProduct}
-        onClose={closeForm}
-        mutations={mutations}
-      />
+      {isFormOpen && (
+        <Suspense fallback={null}>
+          <ProductFormModal
+            isOpen={isFormOpen}
+            product={editingProduct}
+            onClose={closeForm}
+            mutations={mutations}
+          />
+        </Suspense>
+      )}
 
-      <DeleteConfirmDialog
-        product={deletingProduct}
-        isDeleting={isDeleting}
-        onConfirm={() => void confirmDelete()}
-        onCancel={closeDeleteDialog}
-      />
+      {deletingProduct && (
+        <Suspense fallback={null}>
+          <DeleteConfirmDialog
+            product={deletingProduct}
+            isDeleting={isDeleting}
+            onConfirm={() => void confirmDelete()}
+            onCancel={closeDeleteDialog}
+          />
+        </Suspense>
+      )}
     </DashboardLayout>
   );
 }

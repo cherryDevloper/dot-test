@@ -11,6 +11,7 @@ export default defineConfig({
       '@components': path.resolve(__dirname, './src/components'),
       '@lib': path.resolve(__dirname, './src/lib'),
       '@context': path.resolve(__dirname, './src/context'),
+      '@routes': path.resolve(__dirname, './src/routes'),
     },
   },
   test: {

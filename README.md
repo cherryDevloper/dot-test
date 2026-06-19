@@ -49,6 +49,7 @@ src/
 │   ├── pages/               # Route entry (ProductsPage)
 │   └── schemas/             # Zod validation
 ├── components/              # Shared UI — ui/, table/, layout/, form/
+├── routes/                  # App routing — lazy pages, Suspense fallback
 ├── lib/                     # App-wide — API client, query setup, Persian utils
 ├── mocks/                   # MSW handlers (dev + tests)
 └── test/setup.ts            # Vitest + MSW bootstrap
@@ -102,6 +103,12 @@ src/
 
 **Why:** The product targets Persian-speaking users; treating locale as a first-class concern avoids brittle Western-only inputs.
 
+### 8. Routes module + lazy loading
+
+**What:** Route definitions live in `src/routes/`; pages and modals load via `React.lazy` + `Suspense` (main bundle ~300 kB; form modal loads on demand).
+
+**Why:** Keeps `App.tsx` as a thin shell, centralizes routing, and defers heavy UI (forms, dialogs) until the user needs them.
+
 ---
 
 ## What I Would Improve With More Time
@@ -111,7 +118,7 @@ src/
 | **Backend** | Replace `mockDb` with a real API (e.g. Node + Prisma) and keep the same DTO/mapper layer |
 | **Auth** | Login, roles, and permission-gated actions |
 | **Testing** | E2E with Playwright; component visual regression |
-| **Performance** | Route-based code splitting; virtualized rows for large lists |
+| **Performance** | Virtualized table rows for large datasets |
 | **i18n** | `react-i18next` for multi-language beyond Persian |
 | **Observability** | Error tracking (Sentry), request logging, performance metrics |
 | **CI** | GitHub Actions: lint, test, and build on every PR |
