@@ -25,14 +25,14 @@ Open [http://localhost:5173/products](http://localhost:5173/products).
 
 ### Other commands
 
-| Command | Description |
-|---------|-------------|
-| `npm run build` | Type-check + production build |
-| `npm run preview` | Preview production build |
-| `npm run test` | Vitest unit/integration tests |
-| `npm run lint` | ESLint |
-| `npm run format` | Prettier — write |
-| `npm run format:check` | Prettier — check only |
+| Command                | Description                   |
+| ---------------------- | ----------------------------- |
+| `npm run build`        | Type-check + production build |
+| `npm run preview`      | Preview production build      |
+| `npm run test`         | Vitest unit/integration tests |
+| `npm run lint`         | ESLint                        |
+| `npm run format`       | Prettier — write              |
+| `npm run format:check` | Prettier — check only         |
 
 **Git hooks (Husky):** On every commit, `lint-staged` runs ESLint + Prettier on staged `*.ts` / `*.tsx` files.
 
@@ -109,19 +109,25 @@ src/
 
 **Why:** Keeps `App.tsx` as a thin shell, centralizes routing, and defers heavy UI (forms, dialogs) until the user needs them.
 
+### 9. Server pagination + virtualized rows
+
+**What:** API returns one page at a time (`page`, `limit`); `VirtualizedTable` renders only visible rows via `@tanstack/react-virtual` (supports up to 100 rows/page without 100 DOM nodes).
+
+**Why:** Meets the “large datasets efficiently” requirement — pagination limits data in memory; virtualization limits DOM cost per page.
+
 ---
 
 ## What I Would Improve With More Time
 
-| Area | Improvement |
-|------|-------------|
-| **Backend** | Replace `mockDb` with a real API (e.g. Node + Prisma) and keep the same DTO/mapper layer |
-| **Auth** | Login, roles, and permission-gated actions |
-| **Testing** | E2E with Playwright; component visual regression |
-| **Performance** | Virtualized table rows for large datasets |
-| **i18n** | `react-i18next` for multi-language beyond Persian |
-| **Observability** | Error tracking (Sentry), request logging, performance metrics |
-| **CI** | GitHub Actions: lint, test, and build on every PR |
+| Area              | Improvement                                                                              |
+| ----------------- | ---------------------------------------------------------------------------------------- |
+| **Backend**       | Replace `mockDb` with a real API (e.g. Node + Prisma) and keep the same DTO/mapper layer |
+| **Auth**          | Login, roles, and permission-gated actions                                               |
+| **Testing**       | E2E with Playwright; component visual regression                                         |
+| **Performance**   | Cursor-based infinite scroll as an alternative UX                                        |
+| **i18n**          | `react-i18next` for multi-language beyond Persian                                        |
+| **Observability** | Error tracking (Sentry), request logging, performance metrics                            |
+| **CI**            | GitHub Actions: lint, test, and build on every PR                                        |
 
 ---
 

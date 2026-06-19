@@ -9,7 +9,7 @@ import type {
 } from '@features/products/types/product';
 import { DEFAULT_PAGE_SIZE } from '@features/products/types/product';
 
-export const MOCK_PRODUCT_COUNT = 31;
+export const MOCK_PRODUCT_COUNT = 250;
 
 let products: Product[] = createSeedProducts();
 
@@ -20,21 +20,141 @@ function generateId(): string {
 function createSeedProducts(): Product[] {
   const now = new Date().toISOString();
   const baseSeeds: Omit<Product, 'id' | 'createdAt' | 'updatedAt'>[] = [
-    { name: 'لپ‌تاپ ایسوس VivoBook', sku: 'EL-1001', category: 'الکترونیک', price: 28500000, stock: 12, weight: 1.8, status: 'active' },
-    { name: 'گوشی سامسونگ Galaxy A54', sku: 'EL-1002', category: 'الکترونیک', price: 18500000, stock: 25, weight: 0.2, status: 'active' },
-    { name: 'تبلت اپل iPad Pro', sku: 'EL-1003', category: 'الکترونیک', price: 42000000, stock: 8, weight: 0.68, status: 'active' },
-    { name: 'هدفون سونی WH-1000XM5', sku: 'EL-1004', category: 'الکترونیک', price: 15800000, stock: 15, weight: 0.25, status: 'draft' },
-    { name: 'مانیتور ال‌جی 27 اینچ', sku: 'EL-1005', category: 'الکترونیک', price: 12500000, stock: 10, weight: 5.2, status: 'active' },
-    { name: 'پیراهن مردانه برند برنا', sku: 'PO-2001', category: 'پوشاک', price: 890000, stock: 50, weight: 0.3, status: 'active' },
-    { name: 'کفش ورزشی نایکی Air Max', sku: 'PO-2002', category: 'پوشاک', price: 4500000, stock: 20, weight: 0.8, status: 'active' },
-    { name: 'کیف چرم دست‌دوز', sku: 'PO-2003', category: 'پوشاک', price: 3200000, stock: 7, weight: 0.5, status: 'inactive' },
-    { name: 'جاروبرقی بوش سری 8', sku: 'LH-3001', category: 'لوازم خانگی', price: 9800000, stock: 6, weight: 7.5, status: 'active' },
-    { name: 'میکسر آشپزخانه فیلیپس', sku: 'LH-3002', category: 'لوازم خانگی', price: 2100000, stock: 18, weight: 2.1, status: 'active' },
-    { name: 'معماری نرم‌افزار (کتاب)', sku: 'KT-4001', category: 'کتاب', price: 450000, stock: 30, weight: 0.6, status: 'active' },
-    { name: 'رمان صد سال تنهایی', sku: 'KT-4002', category: 'کتاب', price: 280000, stock: 22, weight: 0.4, status: 'draft' },
-    { name: 'دوچرخه کوهستانی', sku: 'VR-5001', category: 'ورزشی', price: 8900000, stock: 5, weight: 14.0, status: 'active' },
-    { name: 'دمبل 10 کیلویی', sku: 'VR-5002', category: 'ورزشی', price: 1200000, stock: 40, weight: 10.0, status: 'active' },
-    { name: 'یوگا مت حرفه‌ای', sku: 'VR-5003', category: 'ورزشی', price: 650000, stock: 35, weight: 1.2, status: 'active' },
+    {
+      name: 'لپ‌تاپ ایسوس VivoBook',
+      sku: 'EL-1001',
+      category: 'الکترونیک',
+      price: 28500000,
+      stock: 12,
+      weight: 1.8,
+      status: 'active',
+    },
+    {
+      name: 'گوشی سامسونگ Galaxy A54',
+      sku: 'EL-1002',
+      category: 'الکترونیک',
+      price: 18500000,
+      stock: 25,
+      weight: 0.2,
+      status: 'active',
+    },
+    {
+      name: 'تبلت اپل iPad Pro',
+      sku: 'EL-1003',
+      category: 'الکترونیک',
+      price: 42000000,
+      stock: 8,
+      weight: 0.68,
+      status: 'active',
+    },
+    {
+      name: 'هدفون سونی WH-1000XM5',
+      sku: 'EL-1004',
+      category: 'الکترونیک',
+      price: 15800000,
+      stock: 15,
+      weight: 0.25,
+      status: 'draft',
+    },
+    {
+      name: 'مانیتور ال‌جی 27 اینچ',
+      sku: 'EL-1005',
+      category: 'الکترونیک',
+      price: 12500000,
+      stock: 10,
+      weight: 5.2,
+      status: 'active',
+    },
+    {
+      name: 'پیراهن مردانه برند برنا',
+      sku: 'PO-2001',
+      category: 'پوشاک',
+      price: 890000,
+      stock: 50,
+      weight: 0.3,
+      status: 'active',
+    },
+    {
+      name: 'کفش ورزشی نایکی Air Max',
+      sku: 'PO-2002',
+      category: 'پوشاک',
+      price: 4500000,
+      stock: 20,
+      weight: 0.8,
+      status: 'active',
+    },
+    {
+      name: 'کیف چرم دست‌دوز',
+      sku: 'PO-2003',
+      category: 'پوشاک',
+      price: 3200000,
+      stock: 7,
+      weight: 0.5,
+      status: 'inactive',
+    },
+    {
+      name: 'جاروبرقی بوش سری 8',
+      sku: 'LH-3001',
+      category: 'لوازم خانگی',
+      price: 9800000,
+      stock: 6,
+      weight: 7.5,
+      status: 'active',
+    },
+    {
+      name: 'میکسر آشپزخانه فیلیپس',
+      sku: 'LH-3002',
+      category: 'لوازم خانگی',
+      price: 2100000,
+      stock: 18,
+      weight: 2.1,
+      status: 'active',
+    },
+    {
+      name: 'معماری نرم‌افزار (کتاب)',
+      sku: 'KT-4001',
+      category: 'کتاب',
+      price: 450000,
+      stock: 30,
+      weight: 0.6,
+      status: 'active',
+    },
+    {
+      name: 'رمان صد سال تنهایی',
+      sku: 'KT-4002',
+      category: 'کتاب',
+      price: 280000,
+      stock: 22,
+      weight: 0.4,
+      status: 'draft',
+    },
+    {
+      name: 'دوچرخه کوهستانی',
+      sku: 'VR-5001',
+      category: 'ورزشی',
+      price: 8900000,
+      stock: 5,
+      weight: 14.0,
+      status: 'active',
+    },
+    {
+      name: 'دمبل 10 کیلویی',
+      sku: 'VR-5002',
+      category: 'ورزشی',
+      price: 1200000,
+      stock: 40,
+      weight: 10.0,
+      status: 'active',
+    },
+    {
+      name: 'یوگا مت حرفه‌ای',
+      sku: 'VR-5003',
+      category: 'ورزشی',
+      price: 650000,
+      stock: 35,
+      weight: 1.2,
+      status: 'active',
+    },
   ];
 
   const seeds = Array.from({ length: MOCK_PRODUCT_COUNT }, (_, index) => {
@@ -74,9 +194,7 @@ export function getProducts(params: FilterParams = {}): PaginatedResponse<Produc
 
   if (q) {
     filtered = filtered.filter(
-      (p) =>
-        normalizeSearchText(p.name).includes(q) ||
-        normalizeSearchText(p.sku).includes(q),
+      (p) => normalizeSearchText(p.name).includes(q) || normalizeSearchText(p.sku).includes(q),
     );
   }
 
@@ -137,10 +255,7 @@ export function deleteProduct(id: string): void {
   products = products.filter((p) => p.id !== id);
 }
 
-export function checkSkuUnique(
-  sku: string,
-  excludeId?: string,
-): { isUnique: boolean } {
+export function checkSkuUnique(sku: string, excludeId?: string): { isUnique: boolean } {
   const normalizedSku = sku.toUpperCase();
   const editingProduct = excludeId ? products.find((p) => p.id === excludeId) : undefined;
   const isUnchangedSku = editingProduct?.sku === normalizedSku;
@@ -150,9 +265,7 @@ export function checkSkuUnique(
     throw new Error('خطای سرور');
   }
 
-  const exists = products.some(
-    (p) => p.sku === normalizedSku && p.id !== excludeId,
-  );
+  const exists = products.some((p) => p.sku === normalizedSku && p.id !== excludeId);
   return { isUnique: !exists };
 }
 

@@ -37,10 +37,16 @@ describe('mockDb', () => {
   });
 
   it('filters products by category', () => {
-    const result = getProducts({ categories: ['ورزشی'], page: 1, limit: 10 });
+    const full = getProducts({ categories: ['ورزشی'], page: 1, limit: MOCK_PRODUCT_COUNT });
 
-    expect(result.data).toHaveLength(6);
-    expect(result.data.every((p) => p.category === 'ورزشی')).toBe(true);
+    expect(full.total).toBeGreaterThan(0);
+    expect(full.data.every((p) => p.category === 'ورزشی')).toBe(true);
+
+    const page = getProducts({ categories: ['ورزشی'], page: 1, limit: 10 });
+
+    expect(page.data).toHaveLength(Math.min(10, full.total));
+    expect(page.data.every((p) => p.category === 'ورزشی')).toBe(true);
+    expect(page.total).toBe(full.total);
   });
 
   it('filters products by multiple categories', () => {

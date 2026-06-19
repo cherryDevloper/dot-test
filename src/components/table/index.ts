@@ -1,4 +1,5 @@
 export { Table } from './Table';
+export { VirtualizedTable } from './VirtualizedTable';
 export { TablePagination } from './TablePagination';
 export { TableSearch } from './TableSearch';
 export { TableToolbar } from './TableToolbar';
