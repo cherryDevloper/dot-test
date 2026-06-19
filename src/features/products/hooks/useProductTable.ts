@@ -12,11 +12,11 @@ interface UseProductTableOptions {
 export function useProductTable({ filters, onEdit, onDelete }: UseProductTableOptions) {
   const query = useProducts(filters);
   const { data, isPending, isFetching, isError, error, refetch } = query;
-  const columns = getProductColumns({ onEdit, onDelete });
-
   const pageSize = data?.limit ?? filters.limit ?? DEFAULT_PAGE_SIZE;
-  const totalPages = data ? Math.ceil(data.total / pageSize) : 0;
   const currentPage = data?.page ?? filters.page ?? 1;
+  const rowOffset = (currentPage - 1) * pageSize;
+  const columns = getProductColumns({ onEdit, onDelete, rowOffset });
+  const totalPages = data ? Math.ceil(data.total / pageSize) : 0;
   const isTableLoading = isPending || isFetching;
 
   const errorMessage = error instanceof Error ? error.message : 'خطای ناشناخته';

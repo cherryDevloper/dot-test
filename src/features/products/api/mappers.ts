@@ -42,6 +42,10 @@ export function toProductsApiQueryParams(filters: FilterParams): ProductsApiQuer
   if (filters.q) params.q = filters.q;
   if (filters.status) params.status = filters.status;
   if (filters.categories?.length) params.category = filters.categories.join(',');
+  if (filters.minPrice != null) params.minPrice = filters.minPrice;
+  if (filters.maxPrice != null) params.maxPrice = filters.maxPrice;
+  if (filters.minWeight != null) params.minWeight = filters.minWeight;
+  if (filters.maxWeight != null) params.maxWeight = filters.maxWeight;
   if (filters.page) params.page = filters.page;
   if (filters.limit) params.limit = filters.limit;
   return params;

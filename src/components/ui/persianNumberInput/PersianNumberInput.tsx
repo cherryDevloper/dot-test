@@ -10,6 +10,7 @@ interface PersianNumberInputProps {
   decimals?: number;
   className?: string;
   error?: boolean;
+  'aria-label'?: string;
 }
 
 export function PersianNumberInput({
@@ -22,6 +23,7 @@ export function PersianNumberInput({
   decimals = 0,
   className = '',
   error = false,
+  'aria-label': ariaLabel,
 }: PersianNumberInputProps) {
   const { display, handleChange, handleBlur } = usePersianNumberInput({
     value,
@@ -42,6 +44,7 @@ export function PersianNumberInput({
       value={display}
       onChange={(e) => handleChange(e.target.value)}
       onBlur={() => handleBlur(onBlur)}
+      aria-label={ariaLabel}
       className={`form-input tabular-nums text-end ${error ? 'form-input-error' : ''} ${className}`}
     />
   );

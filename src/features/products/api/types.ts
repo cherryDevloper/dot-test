@@ -46,6 +46,10 @@ export interface ProductsApiQueryParams {
   q?: string;
   status?: ProductStatus;
   category?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  minWeight?: number;
+  maxWeight?: number;
   page?: number;
   limit?: number;
 }

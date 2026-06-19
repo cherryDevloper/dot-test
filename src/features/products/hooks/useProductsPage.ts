@@ -3,13 +3,14 @@ import toast from 'react-hot-toast';
 import type { Product } from '@features/products/types/product';
 import { useProductFilters } from '@features/products/hooks/useProductFilters';
 import {
-  getProducts,
   prefetchProductStats,
   prefetchProducts,
   useProductMutations,
 } from '@features/products/api';
 import { useQueryClient } from '@lib/query';
+import { formatPersianNumber } from '@lib/persian';
 import { exportProductsToCsv } from '@features/products/utils/exportCsv';
+import { fetchAllFilteredProducts } from '@features/products/utils/fetchAllFilteredProducts';
 
 export function useProductsPage() {
   const {
@@ -20,6 +21,8 @@ export function useProductsPage() {
     setCategories,
     setPage,
     setPageSize,
+    setPriceRange,
+    setWeightRange,
     clearFilters,
   } = useProductFilters();
 
@@ -76,13 +79,13 @@ export function useProductsPage() {
   const exportCsv = useCallback(async () => {
     setIsExporting(true);
     try {
-      const result = await getProducts({ ...filters, page: 1, limit: 1000 });
-      if (result.data.length === 0) {
+      const products = await fetchAllFilteredProducts(filters);
+      if (products.length === 0) {
         toast.error('محصولی برای خروجی وجود ندارد');
         return;
       }
-      exportProductsToCsv(result.data);
-      toast.success('فایل CSV دانلود شد');
+      exportProductsToCsv(products);
+      toast.success(`${formatPersianNumber(products.length)} محصول در فایل CSV ذخیره شد`);
     } catch {
       toast.error('خطا در ایجاد خروجی CSV');
     } finally {
@@ -98,6 +101,8 @@ export function useProductsPage() {
     setCategories,
     setPage,
     setPageSize,
+    setPriceRange,
+    setWeightRange,
     clearFilters,
     isFormOpen,
     editingProduct,

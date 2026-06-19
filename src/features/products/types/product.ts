@@ -1,10 +1,4 @@
-export const PRODUCT_CATEGORIES = [
-  'الکترونیک',
-  'پوشاک',
-  'لوازم خانگی',
-  'کتاب',
-  'ورزشی',
-] as const;
+export const PRODUCT_CATEGORIES = ['الکترونیک', 'پوشاک', 'لوازم خانگی', 'کتاب', 'ورزشی'] as const;
 
 export type ProductCategory = (typeof PRODUCT_CATEGORIES)[number];
 
@@ -43,6 +37,10 @@ export interface FilterParams {
   q?: string;
   status?: ProductStatus | '';
   categories?: ProductCategory[];
+  minPrice?: number;
+  maxPrice?: number;
+  minWeight?: number;
+  maxWeight?: number;
   page?: number;
   limit?: number;
 }

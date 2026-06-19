@@ -206,6 +206,22 @@ export function getProducts(params: FilterParams = {}): PaginatedResponse<Produc
     filtered = filtered.filter((p) => params.categories!.includes(p.category));
   }
 
+  if (params.minPrice != null) {
+    filtered = filtered.filter((p) => p.price >= params.minPrice!);
+  }
+
+  if (params.maxPrice != null) {
+    filtered = filtered.filter((p) => p.price <= params.maxPrice!);
+  }
+
+  if (params.minWeight != null) {
+    filtered = filtered.filter((p) => p.weight >= params.minWeight!);
+  }
+
+  if (params.maxWeight != null) {
+    filtered = filtered.filter((p) => p.weight <= params.maxWeight!);
+  }
+
   const total = filtered.length;
   const start = (page - 1) * limit;
   const data = filtered.slice(start, start + limit);

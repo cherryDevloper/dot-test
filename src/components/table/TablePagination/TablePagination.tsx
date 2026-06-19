@@ -1,6 +1,7 @@
 import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
 import { formatPersianNumber } from '@lib/persian';
 import { Dropdown, IconButton } from '@components/ui';
+import { PageInput } from './PageInput';
 import type { TablePaginationProps } from './types';
 import { useTablePagination } from './useTablePagination';
 
@@ -14,6 +15,7 @@ export function TablePagination({
   onPageSizeChange,
   itemLabel = 'مورد',
   pageSizeAriaLabel = 'تعداد در هر صفحه',
+  showPageInput = false,
 }: TablePaginationProps) {
   const { isEmpty, showPageButtons, start, end, pages, sizeOptions } = useTablePagination({
     currentPage,
@@ -46,41 +48,50 @@ export function TablePagination({
         </label>
       </div>
       {showPageButtons && (
-        <div className="flex gap-1">
-          <IconButton
-            disabled={currentPage <= 1}
-            onClick={() => onPageChange(currentPage - 1)}
-            aria-label="صفحه قبل"
-          >
-            <IconChevronRight size={14} />
-          </IconButton>
-          {pages.map((page, index) =>
-            page === 'ellipsis' ? (
-              <span key={`ellipsis-${index}`} className="px-1 text-[var(--color-text-tertiary)]">
-                ...
-              </span>
-            ) : (
-              <button
-                key={page}
-                type="button"
-                onClick={() => onPageChange(page)}
-                className={`inline-flex h-8 w-8 items-center justify-center rounded-[var(--border-radius-md)] border text-sm transition-colors ${
-                  page === currentPage
-                    ? 'border-[var(--color-brand)] bg-[var(--color-brand)] text-white'
-                    : 'border-[var(--color-border-tertiary)] bg-transparent hover:bg-[var(--color-background-secondary)]'
-                }`}
-              >
-                {formatPersianNumber(page)}
-              </button>
-            ),
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex gap-1">
+            <IconButton
+              disabled={currentPage <= 1}
+              onClick={() => onPageChange(currentPage - 1)}
+              aria-label="صفحه قبل"
+            >
+              <IconChevronRight size={14} />
+            </IconButton>
+            {pages.map((page, index) =>
+              page === 'ellipsis' ? (
+                <span key={`ellipsis-${index}`} className="px-1 text-[var(--color-text-tertiary)]">
+                  ...
+                </span>
+              ) : (
+                <button
+                  key={page}
+                  type="button"
+                  onClick={() => onPageChange(page)}
+                  className={`inline-flex h-8 w-8 items-center justify-center rounded-[var(--border-radius-md)] border text-sm transition-colors ${
+                    page === currentPage
+                      ? 'border-[var(--color-brand)] bg-[var(--color-brand)] text-white'
+                      : 'border-[var(--color-border-tertiary)] bg-transparent hover:bg-[var(--color-background-secondary)]'
+                  }`}
+                >
+                  {formatPersianNumber(page)}
+                </button>
+              ),
+            )}
+            <IconButton
+              disabled={currentPage >= totalPages}
+              onClick={() => onPageChange(currentPage + 1)}
+              aria-label="صفحه بعد"
+            >
+              <IconChevronLeft size={14} />
+            </IconButton>
+          </div>
+          {showPageInput && (
+            <PageInput
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={onPageChange}
+            />
           )}
-          <IconButton
-            disabled={currentPage >= totalPages}
-            onClick={() => onPageChange(currentPage + 1)}
-            aria-label="صفحه بعد"
-          >
-            <IconChevronLeft size={14} />
-          </IconButton>
         </div>
       )}
     </div>

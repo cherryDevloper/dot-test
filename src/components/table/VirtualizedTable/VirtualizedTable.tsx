@@ -8,6 +8,7 @@ const DEFAULT_MAX_HEIGHT_PX = 560;
 
 function getColumnFlex(columnId: string, size: number) {
   if (columnId === 'actions') return '0 0 80px';
+  if (columnId === 'rowIndex') return '0 0 56px';
   if (size !== 150) return `1 1 ${size}px`;
   return '1 1 0';
 }

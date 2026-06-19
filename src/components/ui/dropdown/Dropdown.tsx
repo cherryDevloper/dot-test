@@ -27,7 +27,7 @@ export function Dropdown<T extends string = string>({
   const selected = options.find((o) => o.value === value);
 
   return (
-    <div ref={containerRef} className={`relative min-w-[150px] ${className}`}>
+    <div ref={containerRef} className={`relative min-w-0 ${className}`}>
       <button
         type="button"
         disabled={disabled}
@@ -40,7 +40,11 @@ export function Dropdown<T extends string = string>({
           open ? 'border-[var(--color-brand)] ring-2 ring-[var(--color-brand)]/20' : ''
         } disabled:cursor-not-allowed disabled:opacity-60`}
       >
-        <span className={selected ? 'text-[var(--color-text-primary)]' : 'text-[var(--color-text-tertiary)]'}>
+        <span
+          className={
+            selected ? 'text-[var(--color-text-primary)]' : 'text-[var(--color-text-tertiary)]'
+          }
+        >
           {selected?.label ?? placeholder}
         </span>
         <IconChevronDown

@@ -18,7 +18,7 @@ export function TableSearch({
   'aria-label': ariaLabel,
 }: TableSearchProps) {
   return (
-    <div className={`relative min-w-0 flex-1 ${className}`}>
+    <div className={`relative min-w-0 ${className}`}>
       <IconSearch
         size={15}
         className="pointer-events-none absolute start-2.5 top-1/2 -translate-y-1/2 text-[var(--color-text-tertiary)]"

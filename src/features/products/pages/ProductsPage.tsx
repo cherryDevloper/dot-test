@@ -31,6 +31,8 @@ export function ProductsPage() {
     setCategories,
     setPage,
     setPageSize,
+    setPriceRange,
+    setWeightRange,
     clearFilters,
     isFormOpen,
     editingProduct,
@@ -87,6 +89,8 @@ export function ProductsPage() {
         onStatusChange={setStatus}
         categories={filters.categories ?? []}
         onCategoriesChange={setCategories}
+        onPriceRangeChange={setPriceRange}
+        onWeightRangeChange={setWeightRange}
         onClearFilters={clearFilters}
       />
 

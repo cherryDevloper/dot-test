@@ -1,3 +1,4 @@
+export { NumberRangeFilter } from './NumberRangeFilter';
 export { Table } from './Table';
 export { VirtualizedTable } from './VirtualizedTable';
 export { TablePagination } from './TablePagination';

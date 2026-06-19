@@ -13,6 +13,14 @@ export function ProductNameCell({ value }: { value: string }) {
   return <span className="text-sm font-medium">{value}</span>;
 }
 
+export function ProductRowIndexCell({ value }: { value: number }) {
+  return (
+    <span className="text-sm tabular-nums text-[var(--color-text-tertiary)]">
+      {formatNumber(value)}
+    </span>
+  );
+}
+
 export function ProductSkuCell({ value }: { value: string }) {
   return (
     <span className=" text-sm text-[var(--color-text-secondary)]" dir="ltr">
@@ -35,9 +43,7 @@ export function ProductStockCell({ value }: { value: number }) {
 
 export function ProductWeightCell({ value }: { value: number }) {
   return (
-    <span className="text-sm tabular-nums">
-      {formatNumber(value, value % 1 === 0 ? 0 : 1)}
-    </span>
+    <span className="text-sm tabular-nums">{formatNumber(value, value % 1 === 0 ? 0 : 1)}</span>
   );
 }
 
@@ -52,10 +58,5 @@ interface ProductActionsCellProps {
 }
 
 export function ProductActionsCell({ product, onEdit, onDelete }: ProductActionsCellProps) {
-  return (
-    <TableActions
-      onEdit={() => onEdit(product)}
-      onDelete={() => onDelete(product)}
-    />
-  );
+  return <TableActions onEdit={() => onEdit(product)} onDelete={() => onDelete(product)} />;
 }

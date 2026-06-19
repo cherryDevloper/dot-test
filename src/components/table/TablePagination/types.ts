@@ -8,4 +8,6 @@ export interface TablePaginationProps {
   onPageSizeChange: (size: number) => void;
   itemLabel?: string;
   pageSizeAriaLabel?: string;
+  /** Jump to a page by typing its number (Enter or blur to apply). */
+  showPageInput?: boolean;
 }

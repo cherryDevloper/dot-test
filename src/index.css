@@ -76,7 +76,6 @@
     background: var(--color-background-tertiary);
     color: var(--color-text-primary);
   }
-
 }
 
 @layer components {
@@ -89,7 +88,7 @@
   }
 
   .filter-select {
-    @apply rounded-[var(--border-radius-md)] border border-[var(--color-border-secondary)] bg-[var(--color-background-primary)] px-3 py-2 text-base text-[var(--color-text-primary)];
+    @apply h-10 rounded-[var(--border-radius-md)] border border-[var(--color-border-secondary)] bg-[var(--color-background-primary)] px-3 text-sm text-[var(--color-text-primary)];
   }
 
   .filter-select:focus {
@@ -98,7 +97,7 @@
   }
 
   .search-input {
-    @apply w-full rounded-[var(--border-radius-md)] border border-[var(--color-border-secondary)] bg-[var(--color-background-primary)] py-2 pe-3 ps-10 text-start text-base text-[var(--color-text-primary)];
+    @apply h-10 w-full rounded-[var(--border-radius-md)] border border-[var(--color-border-secondary)] bg-[var(--color-background-primary)] pe-3 ps-10 text-start text-sm text-[var(--color-text-primary)];
   }
 
   .search-input:focus {

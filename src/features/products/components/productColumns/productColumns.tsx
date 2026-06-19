@@ -5,6 +5,7 @@ import {
   ProductCategoryCell,
   ProductNameCell,
   ProductPriceCell,
+  ProductRowIndexCell,
   ProductSkuCell,
   ProductStatusCell,
   ProductStockCell,
@@ -16,13 +17,25 @@ const columnHelper = createColumnHelper<Product>();
 export interface ProductColumnActions {
   onEdit: (product: Product) => void;
   onDelete: (product: Product) => void;
+  rowOffset?: number;
 }
 
 export function getProductColumns({
   onEdit,
   onDelete,
+  rowOffset = 0,
 }: ProductColumnActions): ColumnDef<Product>[] {
   return [
+    columnHelper.display({
+      id: 'rowIndex',
+      header: 'ردیف',
+      size: 56,
+      meta: {
+        headerClassName: 'w-14',
+        cellClassName: 'w-14',
+      },
+      cell: ({ row }) => <ProductRowIndexCell value={rowOffset + row.index + 1} />,
+    }),
     columnHelper.accessor('name', {
       header: 'نام محصول',
       cell: (info) => <ProductNameCell value={info.getValue()} />,
@@ -56,11 +69,7 @@ export function getProductColumns({
       header: '',
       size: 80,
       cell: ({ row }) => (
-        <ProductActionsCell
-          product={row.original}
-          onEdit={onEdit}
-          onDelete={onDelete}
-        />
+        <ProductActionsCell product={row.original} onEdit={onEdit} onDelete={onDelete} />
       ),
     }),
   ] as ColumnDef<Product>[];

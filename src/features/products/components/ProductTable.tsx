@@ -68,6 +68,7 @@ export function ProductTable({
             onPageSizeChange={onPageSizeChange}
             itemLabel="محصول"
             pageSizeAriaLabel="تعداد محصول در هر صفحه"
+            showPageInput
           />
         )}
       </div>
@@ -97,6 +98,7 @@ export function ProductTable({
         onPageSizeChange={onPageSizeChange}
         itemLabel="محصول"
         pageSizeAriaLabel="تعداد محصول در هر صفحه"
+        showPageInput
       />
     </>
   );

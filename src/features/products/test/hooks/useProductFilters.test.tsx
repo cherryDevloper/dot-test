@@ -69,9 +69,38 @@ describe('useProductFilters', () => {
     vi.useRealTimers();
   });
 
+  it('hydrates range filters from URL', () => {
+    const { result } = renderHook(() => useProductFilters(), {
+      wrapper: createWrapper([
+        '/products?minPrice=1000000&maxPrice=5000000&minWeight=0.5&maxWeight=2',
+      ]),
+    });
+
+    expect(result.current.filters.minPrice).toBe(1_000_000);
+    expect(result.current.filters.maxPrice).toBe(5_000_000);
+    expect(result.current.filters.minWeight).toBe(0.5);
+    expect(result.current.filters.maxWeight).toBe(2);
+  });
+
+  it('updates price range and resets to page 1', () => {
+    const { result } = renderHook(() => useProductFilters(), {
+      wrapper: createWrapper(['/products?page=3']),
+    });
+
+    act(() => {
+      result.current.setPriceRange({ min: 2_000_000, max: 10_000_000 });
+    });
+
+    expect(result.current.filters.minPrice).toBe(2_000_000);
+    expect(result.current.filters.maxPrice).toBe(10_000_000);
+    expect(result.current.filters.page).toBe(1);
+  });
+
   it('clears all filters', () => {
     const { result } = renderHook(() => useProductFilters(), {
-      wrapper: createWrapper(['/products?q=test&status=active&page=2']),
+      wrapper: createWrapper([
+        '/products?q=test&status=active&page=2&minPrice=1000000&minWeight=1',
+      ]),
     });
 
     act(() => {
@@ -81,6 +110,8 @@ describe('useProductFilters', () => {
     expect(result.current.searchInput).toBe('');
     expect(result.current.filters.q).toBeUndefined();
     expect(result.current.filters.status).toBeUndefined();
+    expect(result.current.filters.minPrice).toBeUndefined();
+    expect(result.current.filters.minWeight).toBeUndefined();
     expect(result.current.filters.page).toBe(1);
   });
 });

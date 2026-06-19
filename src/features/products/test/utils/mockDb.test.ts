@@ -36,6 +36,20 @@ describe('mockDb', () => {
     expect(result.data[0].sku).toBe('EL-1002');
   });
 
+  it('filters products by price range', () => {
+    const result = getProducts({ minPrice: 10_000_000, maxPrice: 20_000_000, page: 1, limit: 250 });
+
+    expect(result.data.length).toBeGreaterThan(0);
+    expect(result.data.every((p) => p.price >= 10_000_000 && p.price <= 20_000_000)).toBe(true);
+  });
+
+  it('filters products by weight range', () => {
+    const result = getProducts({ minWeight: 1, maxWeight: 2, page: 1, limit: 250 });
+
+    expect(result.data.length).toBeGreaterThan(0);
+    expect(result.data.every((p) => p.weight >= 1 && p.weight <= 2)).toBe(true);
+  });
+
   it('filters products by category', () => {
     const full = getProducts({ categories: ['ورزشی'], page: 1, limit: MOCK_PRODUCT_COUNT });
 

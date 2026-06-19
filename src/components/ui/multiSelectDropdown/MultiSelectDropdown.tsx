@@ -17,17 +17,11 @@ export function MultiSelectDropdown<T extends string = string>({
   placeholder,
   className = '',
 }: MultiSelectDropdownProps<T>) {
-  const {
-    open,
-    toggle,
-    containerRef,
-    listboxId,
-    toggleValue,
-    displayLabel,
-  } = useMultiSelectDropdown({ values, onChange, options, placeholder });
+  const { open, toggle, containerRef, listboxId, toggleValue, displayLabel } =
+    useMultiSelectDropdown({ values, onChange, options, placeholder });
 
   return (
-    <div ref={containerRef} className={`relative w-full sm:min-w-[170px] sm:w-auto ${className}`}>
+    <div ref={containerRef} className={`relative min-w-0 ${className}`}>
       <button
         type="button"
         aria-haspopup="listbox"
